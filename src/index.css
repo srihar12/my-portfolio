@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart Bus Tracking System - Design System
+All colors MUST be HSL for consistent theming across light/dark modes.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Clean white background with soft pink accents */
+    --background: 0 0% 100%;
+    --foreground: 220 8.9% 10.1%;
+
+    /* Card system with elegant shadows */
+    --card: 0 0% 100%;
+    --card-foreground: 220 8.9% 10.1%;
+
+    /* Popover components */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 8.9% 10.1%;
+
+    /* Primary pink theme - soft and welcoming */
+    --primary: 330 81% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 330 81% 55%;
+    --primary-light: 330 81% 85%;
+
+    /* Secondary neutral tones */
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220 8.9% 25.1%;
+
+    /* Muted variants for subtle elements */
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    /* Accent colors for highlights */
+    --accent: 330 81% 95%;
+    --accent-foreground: 330 81% 30%;
+
+    /* Status colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Interactive elements */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 330 81% 60%;
+
+    /* Border radius for modern look */
+    --radius: 0.75rem;
+
+    /* Bus tracking specific colors */
+    --bus-active: 142 76% 36%;
+    --bus-delayed: 25 95% 53%;
+    --bus-stopped: 220 8.9% 46.1%;
+    --route-primary: 217 91% 60%;
+    --route-secondary: 330 81% 75%;
+
+    /* Gradients for modern appeal */
+    --gradient-primary: linear-gradient(135deg, hsl(330 81% 60%), hsl(330 81% 70%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(330 81% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(330 81% 95%), hsl(217 91% 95%));
+
+    /* Animations and transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-fade-in: fadeIn 0.5s ease-out;
+    --animation-slide-up: slideUp 0.4s ease-out;
+
+    /* Shadows for depth */
+    --shadow-soft: 0 2px 8px hsl(330 81% 60% / 0.08);
+    --shadow-medium: 0 4px 16px hsl(330 81% 60% / 0.12);
+    --shadow-large: 0 8px 32px hsl(330 81% 60% / 0.16);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode with elegant pink accents */
+    --background: 220 8.9% 7%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 8.9% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 8.9% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 330 81% 65%;
+    --primary-foreground: 220 8.9% 10%;
+    --primary-hover: 330 81% 70%;
+    --primary-light: 330 81% 20%;
+
+    --secondary: 220 8.9% 15%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 220 8.9% 15%;
+    --muted-foreground: 220 8.9% 55%;
+
+    --accent: 330 81% 15%;
+    --accent-foreground: 330 81% 80%;
+
+    --border: 220 8.9% 20%;
+    --input: 220 8.9% 15%;
+    --ring: 330 81% 65%;
+
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(330 81% 65%), hsl(330 81% 75%));
+    --gradient-card: linear-gradient(145deg, hsl(220 8.9% 10%), hsl(330 81% 12%));
+    --gradient-hero: linear-gradient(135deg, hsl(330 81% 15%), hsl(217 91% 15%));
+
+    /* Dark mode bus colors */
+    --bus-active: 142 76% 45%;
+    --bus-delayed: 25 95% 60%;
+    --bus-stopped: 220 8.9% 50%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 330 81% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 330 81% 65%;
+  }
+}
+
+/* Custom animations for smooth transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Utility classes for the bus tracking system */
+@layer components {
+  .bus-card {
+    @apply bg-card border border-border rounded-lg p-4 transition-all duration-300 hover:shadow-lg;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .bus-card:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+  }
+
+  .nav-link {
+    @apply px-4 py-2 rounded-lg transition-all duration-200 hover:bg-accent hover:text-accent-foreground;
+  }
+
+  .nav-link.active {
+    @apply bg-primary text-primary-foreground font-medium;
+  }
+
+  .btn-hero {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-hero:hover {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .status-active {
+    @apply bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400;
+  }
+
+  .status-delayed {
+    @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400;
+  }
+
+  .status-stopped {
+    @apply bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
